@@ -7,16 +7,21 @@
 #include <vector>
 
 #include "unit.h"
+#include "hero.h"
+#include "enemy.h"
 
 namespace abyss {
 
 // 在这里声明你的管理类
-   class Manager
+   class Manager ：public BattleContext
    {
        public:
-       vector<unique_ptr<Unit>> allAlive_;
-       Manager(const unique_ptr<Unit>& a);
-       
+       vector<unique_ptr<Unit>> enemy_;
+       vector<unique_ptr<Unit>> hero_;
+       void SpawnEnemy(const std::string& id, const std::string& name, int hp, int atk);
+       void SpawnEnemyUnit(std::shared_ptr<class Unit> unit);
+       void SpawnHero(const std::string& id, const std::string& name, int hp, int atk);
+       std::vector<class Unit*> AliveOf(bool hero_side);
 }  // namespace abyss
 
 #endif  // ARMY_MANAGER_H_
